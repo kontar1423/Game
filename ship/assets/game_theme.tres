@@ -1,0 +1,17 @@
+[gd_resource type="Theme" load_steps=2 format=3 uid="uid://dy81cyaomlw65"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8givb"]
+bg_color = Color(0.844703, 0.490479, 0.400693, 1)
+border_width_top = 30
+border_color = Color(0.84, 0.38304, 0.2688, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+expand_margin_left = 5.0
+expand_margin_top = 30.0
+expand_margin_right = 5.0
+expand_margin_bottom = 5.0
+
+[resource]
+Window/styles/embedded_border = SubResource("StyleBoxFlat_8givb")

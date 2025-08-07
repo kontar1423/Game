@@ -1,0 +1,28 @@
+[font_size=30][center]Summary[/center][/font_size]
+[p]
+[ul]
+16 bit words
+0x10000 words of ram
+8 registers (A, B, C, X, Y, Z, I, J)
+program counter (PC)
+stack pointer (SP)
+extra/excess (EX)
+interrupt address (IA)
+[/ul]
+
+In this document, anything within [wave amp=50.0 freq=5.0 connected=1][brackets][/wave] is shorthand for "the value of the
+RAM at the location of the value inside the brackets". For example, SP means
+stack pointer, but [SP] means the value of the RAM at the location the stack
+pointer is pointing at.
+
+[SP] - contents of stack pointer at segment MS
+
+Whenever the CPU needs to read a word, it reads [PC], then increases PC by one.
+Shorthand for this is [PC++]. In some cases, the CPU will modify a value before
+reading it, in this case the shorthand is [++PC].
+
+For stability and to reduce bugs, it's strongly suggested all multi-word
+operations use little endian in all DCPU-16 programs, wherever possible.
+[/p]
+
+[url=res://assets/docs/dcpu16/instructions.bbc]Next: Instructions[/url]

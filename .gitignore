@@ -1,0 +1,15 @@
+# Godot 4+ specific ignores
+ship/.godot/
+.vs/
+.run/
+/android/
+data_0x69_windows_x86_64
+.idea/
+/*/bin
+/*/obj
+ship.Processor/Compiler/Gen/*
+# ANTLR4 log
+ship.Processor/*.log
+ 
+# personal style settings
+ship.sln.DotSettings.user 

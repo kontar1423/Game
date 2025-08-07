@@ -1,0 +1,44 @@
+<Project Sdk="Godot.NET.Sdk/4.4.1">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <Nullable>enable</Nullable>
+    <SolutionDir>../</SolutionDir>
+    <LangVersion>default</LangVersion>
+    <AssemblyName>Ship</AssemblyName>
+    <RootNamespace>Ship</RootNamespace>
+  </PropertyGroup>
+  <PropertyGroup>
+    <DefineConstants Condition="'$(Configuration)'!='ExportRelease' And&#xD;&#xA;        $(DefineConstants.Contains('GODOT_PC'))">$(DefineConstants);IMGUI</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Logging" Version="10.0.0-preview.4.25258.110" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Console" Version="10.0.0-preview.4.25258.110" />
+    <PackageReference Include="MonoGame.ImGuiNet" Version="1.0.5" />
+    <PackageReference Include="SharpNBT" Version="1.3.1" />
+      <PackageReference Include="StyleCop.Analyzers" Version="1.2.0-beta.556">
+          <PrivateAssets>all</PrivateAssets>
+          <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      </PackageReference>
+    <PackageReference Include="YamlDotNet" Version="16.3.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ship.Processor\ship.Processor.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="scripts\TagRichTextEffect.gd" />
+  </ItemGroup>
+  <Choose>
+    <When Condition="$(DefineConstants.Contains('IMGUI'))">
+      <ItemGroup>
+        <PackageReference Include="ImGui.NET" Version="1.91.0.1" />
+      </ItemGroup>
+    </When>
+    <Otherwise>
+      <ItemGroup>
+        <Compile Remove="addons/imgui-godot/**" />
+      </ItemGroup>
+    </Otherwise>
+  </Choose>
+</Project>

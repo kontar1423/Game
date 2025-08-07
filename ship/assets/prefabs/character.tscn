@@ -1,0 +1,187 @@
+[gd_scene load_steps=11 format=3 uid="uid://dcmm7ai551a3o"]
+
+[ext_resource type="Texture2D" uid="uid://pm8ktam7ft8j" path="res://assets/images/interface/hand_r.png" id="4_3y7u7"]
+[ext_resource type="Texture2D" uid="uid://dcgi4yaeqyvu" path="res://assets/images/interface/slot_highlight.png" id="5_fiifp"]
+[ext_resource type="Texture2D" uid="uid://cki5e1v18wp7m" path="res://assets/images/interface/hand_l.png" id="7_04ne7"]
+[ext_resource type="Script" uid="uid://b6d3o7fphthwi" path="res://scripts/sharp/Character/HighlightHelper.cs" id="7_u7qpt"]
+[ext_resource type="Texture2D" uid="uid://r5tlwc7p310p" path="res://assets/images/items/not_found.png" id="8_fyu35"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_4jh53"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wlvaj"]
+resource_local_to_scene = true
+transparency = 1
+no_depth_test = true
+shading_mode = 2
+albedo_texture = ExtResource("8_fyu35")
+emission = Color(0.150277, 0.240988, 9.62615e-08, 1)
+texture_filter = 0
+proximity_fade_distance = 1.36
+
+[sub_resource type="QuadMesh" id="QuadMesh_fyu35"]
+size = Vector2(0.75, 0.75)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_04ne7"]
+resource_local_to_scene = true
+transparency = 1
+no_depth_test = true
+shading_mode = 2
+albedo_texture = ExtResource("8_fyu35")
+texture_filter = 0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_b5nef"]
+size = Vector3(2, 0.25, 2)
+
+[node name="Character" type="CharacterBody3D"]
+
+[node name="CollisionShape" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_4jh53")
+
+[node name="Camera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.653164, 0)
+
+[node name="UIRoot" type="CanvasLayer" parent="Camera"]
+
+[node name="InventoryHands" type="Control" parent="Camera/UIRoot"]
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = -70.0
+offset_bottom = -70.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(2, 2)
+
+[node name="ItemSlotRight" type="TextureRect" parent="Camera/UIRoot/InventoryHands"]
+layout_mode = 2
+offset_left = -40.0
+offset_right = -8.0
+offset_bottom = 32.0
+texture = ExtResource("4_3y7u7")
+expand_mode = 2
+stretch_mode = 4
+
+[node name="ActiveHighlight" type="TextureRect" parent="Camera/UIRoot/InventoryHands/ItemSlotRight"]
+visible = false
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = ExtResource("5_fiifp")
+
+[node name="Display" type="TextureRect" parent="Camera/UIRoot/InventoryHands/ItemSlotRight"]
+visible = false
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+
+[node name="ActivateButton" type="Button" parent="Camera/UIRoot/InventoryHands/ItemSlotRight"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ItemSlotLeft" type="TextureRect" parent="Camera/UIRoot/InventoryHands"]
+layout_mode = 0
+offset_left = 8.0
+offset_right = 40.0
+offset_bottom = 32.0
+texture = ExtResource("7_04ne7")
+expand_mode = 2
+stretch_mode = 4
+
+[node name="ActiveHighlight" type="TextureRect" parent="Camera/UIRoot/InventoryHands/ItemSlotLeft"]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = ExtResource("5_fiifp")
+
+[node name="Display" type="TextureRect" parent="Camera/UIRoot/InventoryHands/ItemSlotLeft"]
+visible = false
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+expand_mode = 2
+stretch_mode = 4
+
+[node name="ActivateButton" type="Button" parent="Camera/UIRoot/InventoryHands/ItemSlotLeft"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Highlighter" type="Control" parent="Camera/UIRoot"]
+layout_mode = 3
+anchor_right = 0.031
+anchor_bottom = 0.056
+offset_left = -2.0
+offset_right = -41.68
+offset_bottom = -40.32
+script = ExtResource("7_u7qpt")
+
+[node name="ScreenWrapper" type="Control" parent="Camera/UIRoot"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Darken" type="ColorRect" parent="Camera/UIRoot/ScreenWrapper"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -2.0
+offset_right = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0392157, 0.0392157, 0.0392157, 0.772549)
+
+[node name="Screen" type="CenterContainer" parent="Camera/UIRoot/ScreenWrapper"]
+z_index = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Raycast" type="RayCast3D" parent="Camera"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0)
+target_position = Vector3(0, -3, 0)
+collision_mask = 4
+
+[node name="HeldItemR" type="MeshInstance3D" parent="Camera"]
+transform = Transform3D(0.573576, 0.212012, -0.79124, 0, 0.965926, 0.258819, 0.819152, -0.148453, 0.554032, 0, -1, 0)
+visible = false
+layers = 2
+material_override = SubResource("StandardMaterial3D_wlvaj")
+mesh = SubResource("QuadMesh_fyu35")
+skeleton = NodePath("")
+
+[node name="HeldItemL" type="MeshInstance3D" parent="Camera"]
+transform = Transform3D(0.573577, -0.212012, 0.79124, 0, 0.965926, 0.258819, -0.819152, -0.148452, 0.554033, -0.55, -0.225, -0.7)
+visible = false
+layers = 2
+material_override = SubResource("StandardMaterial3D_04ne7")
+mesh = SubResource("QuadMesh_fyu35")
+skeleton = NodePath("")
+
+[node name="PickupArea" type="Area3D" parent="."]
+transform = Transform3D(0.999999, 0.00112949, 0.0005535, -0.00112899, 0.999999, -0.000911771, -0.000554517, 0.000911153, 0.999999, 0, 0, 0)
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PickupArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.76895, 0)
+shape = SubResource("BoxShape3D_b5nef")

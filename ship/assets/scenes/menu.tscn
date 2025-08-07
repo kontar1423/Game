@@ -1,0 +1,47 @@
+[gd_scene load_steps=4 format=3 uid="uid://bbn4qmg746u5"]
+
+[ext_resource type="ArrayMesh" uid="uid://cfxcx34gbgbdc" path="res://assets/models/0x69text.obj" id="1_17i80"]
+[ext_resource type="Script" uid="uid://bdy4jd6cg3qto" path="res://scripts/MenuCamera.gd" id="2_qvhtd"]
+[ext_resource type="Script" uid="uid://2l8br3gy2ue8" path="res://scripts/MenuInterfaceHandler.gd" id="3_sgpeb"]
+
+[node name="Menu" type="Node3D"]
+
+[node name="0x69Text" type="MeshInstance3D" parent="."]
+mesh = ExtResource("1_17i80")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="0x69Text"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.160804, 0.177545, 2.46766)
+light_color = Color(0.262623, 0.414333, 0.536448, 1)
+shadow_enabled = true
+shadow_blur = 0.0
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="0x69Text"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55933, 0.545624, 2.63188)
+light_color = Color(0.562908, 0.636857, 0.574654, 1)
+light_energy = 0.165
+light_bake_mode = 1
+shadow_enabled = true
+shadow_blur = 0.0
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.970296, -0.241922, 0, 0.241922, 0.970296, 1, -0.35, 3.4)
+script = ExtResource("2_qvhtd")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Camera3D"]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Camera3D/CanvasLayer"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 30.0
+offset_top = -230.0
+offset_right = 230.0
+offset_bottom = -30.0
+grow_vertical = 0
+script = ExtResource("3_sgpeb")
+
+[node name="SingleplayerButton" type="Button" parent="Camera3D/CanvasLayer/VBoxContainer"]
+layout_mode = 2
+text = "Shingleplayer"
+
+[connection signal="pressed" from="Camera3D/CanvasLayer/VBoxContainer/SingleplayerButton" to="Camera3D/CanvasLayer/VBoxContainer" method="singleplayer_pressed"]

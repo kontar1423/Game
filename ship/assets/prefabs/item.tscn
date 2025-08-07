@@ -1,0 +1,47 @@
+[gd_scene load_steps=8 format=3 uid="uid://opaypb4t1af8"]
+
+[ext_resource type="Script" uid="uid://quojw06xtubh" path="res://scripts/sharp/Interactions/DroppedItemInteractable.cs" id="1_qr04h"]
+[ext_resource type="Texture2D" uid="uid://r5tlwc7p310p" path="res://assets/images/items/not_found.png" id="2_qr04h"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_iqoqx"]
+friction = 0.8
+rough = true
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_qr04h"]
+radius = 0.15
+
+[sub_resource type="BoxMesh" id="BoxMesh_qr04h"]
+size = Vector3(0.25, 0.25, 0.25)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b4e4x"]
+transparency = 1
+shading_mode = 0
+albedo_texture = ExtResource("2_qr04h")
+texture_filter = 0
+texture_repeat = false
+billboard_mode = 1
+distance_fade_mode = 2
+distance_fade_min_distance = 10.0
+distance_fade_max_distance = 5.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_b4e4x"]
+size = Vector2(0.3, 0.3)
+
+[node name="Item" type="RigidBody3D"]
+collision_layer = 6
+collision_mask = 6
+physics_material_override = SubResource("PhysicsMaterial_iqoqx")
+script = ExtResource("1_qr04h")
+
+[node name="CollisionShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.999998, -0.00150684, -0.000892797, 0.00150613, 0.999999, -0.000786947, 0.000893984, 0.000785598, 0.999999, 0, 0, 0)
+shape = SubResource("SphereShape3D_qr04h")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+visible = false
+mesh = SubResource("BoxMesh_qr04h")
+skeleton = NodePath("../..")
+
+[node name="Billboard" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_b4e4x")
+mesh = SubResource("QuadMesh_b4e4x")

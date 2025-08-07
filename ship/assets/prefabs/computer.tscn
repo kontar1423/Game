@@ -1,0 +1,92 @@
+[gd_scene load_steps=13 format=3 uid="uid://csco175gsvu33"]
+
+[ext_resource type="Script" uid="uid://in33d82v522a" path="res://scripts/sharp/DCPURunner.cs" id="1_0d5s4"]
+[ext_resource type="ArrayMesh" uid="uid://dfe5oupmjwn46" path="res://assets/models/screen.obj" id="2_np7ey"]
+[ext_resource type="Shader" uid="uid://c1focj2irnvoi" path="res://assets/shaders/screen.gdshader" id="3_fmbyd"]
+[ext_resource type="Script" uid="uid://ce1ws3ve652x3" path="res://scripts/sharp/DCPU/Hardware/Screen.cs" id="4_wkvn2"]
+[ext_resource type="Texture2D" uid="uid://de0jlsgtlliwk" path="res://assets/images/monitorSplash.png" id="5_yofld"]
+[ext_resource type="Script" uid="uid://rsjbkp6vou5w" path="res://scripts/MonitorSplash.gd" id="6_lwjsw"]
+[ext_resource type="Texture2D" uid="uid://v8bjg626wm1t" path="res://assets/images/keyboard.png" id="7_wsdvq"]
+[ext_resource type="Script" uid="uid://djucv8m1ostqa" path="res://scripts/sharp/DCPU/Hardware/Keyboard.cs" id="8_rqcyr"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_0d5s4"]
+viewport_path = NodePath("Screen/ScreenViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_np7ey"]
+resource_local_to_scene = true
+albedo_color = Color(0, 0, 0, 1)
+metallic = 0.25
+metallic_specular = 0.0
+roughness = 0.23
+emission_enabled = true
+emission_texture = SubResource("ViewportTexture_0d5s4")
+texture_filter = 0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_j0phq"]
+shader = ExtResource("3_fmbyd")
+shader_parameter/overlay = false
+shader_parameter/scanlines_opacity = 0.4
+shader_parameter/scanlines_width = 0.25
+shader_parameter/grille_opacity = 0.3
+shader_parameter/resolution = Vector2(144, 112)
+shader_parameter/pixelate = false
+shader_parameter/roll = true
+shader_parameter/roll_speed = 1.0
+shader_parameter/roll_size = 3.0
+shader_parameter/roll_variation = 1.687
+shader_parameter/distort_intensity = 0.025
+shader_parameter/noise_opacity = 0.4
+shader_parameter/noise_speed = 5.0
+shader_parameter/static_noise_intensity = 0.06
+shader_parameter/aberration = 0.01
+shader_parameter/brightness = 1.4
+shader_parameter/discolor = false
+shader_parameter/warp_amount = 0.0
+shader_parameter/clip_warp = false
+shader_parameter/vignette_intensity = 0.4
+shader_parameter/vignette_opacity = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xfcov"]
+albedo_texture = ExtResource("7_wsdvq")
+albedo_texture_force_srgb = true
+texture_filter = 0
+
+[node name="Computer" type="Node3D"]
+script = ExtResource("1_0d5s4")
+
+[node name="Screen" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.0180699, 0, 0.529153, 0, 0.422461, 0, -0.95235, 0, 0.0100402, -0.070693, -0.466202, -0.308509)
+material_override = SubResource("StandardMaterial3D_np7ey")
+mesh = ExtResource("2_np7ey")
+skeleton = NodePath("../..")
+
+[node name="ScreenViewport" type="SubViewport" parent="Screen"]
+canvas_item_default_texture_filter = 0
+size = Vector2i(288, 224)
+
+[node name="ColorRect" type="ColorRect" parent="Screen/ScreenViewport"]
+z_index = 2
+texture_filter = 1
+material = SubResource("ShaderMaterial_j0phq")
+offset_right = 288.0
+offset_bottom = 224.0
+
+[node name="ScreenOutput" type="Node2D" parent="Screen/ScreenViewport"]
+texture_filter = 1
+scale = Vector2(2, 2)
+script = ExtResource("4_wkvn2")
+
+[node name="MonitorSplash" type="Sprite2D" parent="Screen/ScreenViewport"]
+visible = false
+z_index = 1
+scale = Vector2(0.57, 0.58)
+texture = ExtResource("5_yofld")
+centered = false
+script = ExtResource("6_lwjsw")
+
+[node name="Keyboard" type="CSGBox3D" parent="."]
+transform = Transform3D(-1.1467e-08, 6.18137e-10, -0.805, 0.220125, 0.016853, 0, 0.262334, -0.0141413, -3.51877e-08, -0.0690416, -0.961919, -0.673554)
+material_override = SubResource("StandardMaterial3D_xfcov")
+script = ExtResource("8_rqcyr")
+
+[connection signal="visibility_changed" from="Screen/ScreenViewport/MonitorSplash" to="Screen/ScreenViewport/MonitorSplash" method="_on_visibility_changed"]

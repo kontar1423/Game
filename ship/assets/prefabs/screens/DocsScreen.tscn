@@ -1,0 +1,68 @@
+[gd_scene load_steps=8 format=3 uid="uid://bqmf2anj05e1b"]
+
+[ext_resource type="Script" uid="uid://c3kcmtyhv0kwr" path="res://scripts/sharp/UI/Screens/DocsScreen.cs" id="1_oy8sa"]
+[ext_resource type="Texture2D" uid="uid://cvif0s140gm77" path="res://assets/images/interface/Notepad.png" id="1_r58s8"]
+[ext_resource type="FontFile" uid="uid://bfi4vrm2eamnb" path="res://assets/fonts/JetBrainsMono-Regular.ttf" id="3_16mvr"]
+[ext_resource type="Texture2D" uid="uid://c2xv1lrjiaalh" path="res://assets/images/interface/notepad_index.png" id="4_a0muh"]
+[ext_resource type="RichTextEffect" uid="uid://vc6fcmiwgfxj" path="res://assets/prefabs/rich_text_tag.tres" id="4_bld8p"]
+[ext_resource type="Texture2D" uid="uid://c7ew7utpc3y7w" path="res://assets/images/interface/notepad_index_pressed.png" id="5_bld8p"]
+[ext_resource type="Texture2D" uid="uid://vbps8t3ehpol" path="res://assets/images/interface/notepad_index_hovered.png" id="6_w04uo"]
+
+[node name="DocsScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_oy8sa")
+
+[node name="Wrapper" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -512.0
+offset_top = -510.0
+offset_right = 512.0
+offset_bottom = 514.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_r58s8")
+
+[node name="Scroll" type="ScrollContainer" parent="Wrapper"]
+layout_mode = 0
+offset_left = 268.0
+offset_top = 124.0
+offset_right = 764.0
+offset_bottom = 892.0
+
+[node name="Control" type="Control" parent="Wrapper/Scroll"]
+custom_minimum_size = Vector2(248, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Contents" type="RichTextLabel" parent="Wrapper/Scroll/Control"]
+z_index = 10
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/default_color = Color(0.28485, 0.28485, 0.28485, 1)
+theme_override_fonts/normal_font = ExtResource("3_16mvr")
+bbcode_enabled = true
+custom_effects = [ExtResource("4_bld8p")]
+
+[node name="Index" type="TextureButton" parent="Wrapper"]
+z_index = -1
+layout_mode = 0
+offset_left = 680.0
+offset_top = 846.0
+offset_right = 721.0
+offset_bottom = 922.0
+scale = Vector2(2, 2)
+texture_normal = ExtResource("4_a0muh")
+texture_pressed = ExtResource("5_bld8p")
+texture_hover = ExtResource("6_w04uo")
+stretch_mode = 0

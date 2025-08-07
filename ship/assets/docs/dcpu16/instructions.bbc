@@ -1,0 +1,29 @@
+[font_size=30][center]Instructions[/center][/font_size]
+
+Instructions are 1-3 words long and are fully defined by the first word.
+In a basic instruction, the lower six bits of the first word of the instruction 
+are the opcode, and the remaining ten bits are split into a five bit value b
+and a five bit value a.
+b is always handled by the processor after a, and is the lower five bits.
+In bits (in LSB-0 format), a basic instruction has the format:
+
+[code]aaaaabbbbboooooo[/code]
+
+In the tables below, C is the time required in cycles to look up the value, or
+perform the opcode, VALUE is the numerical value, NAME is the mnemonic, and
+DESCRIPTION is a short text that describes the opcode or value.
+
+[table=3]
+[cell]C[/cell] [cell]Value[/cell]     [cell]Screen[/cell]
+[cell]0[/cell] [cell]0x00-0x07[/cell] [cell]register (A, B, C, X, Y, Z, I or J, in that order)[/cell]
+[cell]0[/cell] [cell]0x08-0x0f[/cell] [cell][register][/cell]
+[cell]1[/cell] [cell]0x10-0x17[/cell] [cell][register + next word][/cell]
+[cell]0[/cell] [cell]0x18[/cell]      [cell](PUSH / [--SP]) if in b, or (POP / [SP++]) if in a[/cell]
+[cell]0[/cell] [cell]0x19[/cell]      [cell][SP] / PEEK[/cell]
+[cell]0[/cell] [cell]0x1a[/cell]      [cell][SP + next word] / PICK n[/cell]
+[cell]0[/cell] [cell]0x1b[/cell]      [cell]SP[/cell]
+[cell]0[/cell] [cell]0x1c[/cell]      [cell]PC[/cell]
+[cell]0[/cell] [cell]0x1d[/cell]      [cell]EX[/cell]
+[cell]1[/cell] [cell]0x1e[/cell]      [cell][next word][/cell]
+[cell]1[/cell] [cell]0x1f[/cell]      [cell]next word (literal)[/cell]
+[/table]

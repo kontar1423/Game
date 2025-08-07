@@ -1,0 +1,11 @@
+[font_size=30][center]DCPU-16 Operations Manual[/center][/font_size]
+
+[font_size=25][center]Table of contents.[/center][/font_size]
+
+[font_size=20][center]DCPU-16[/center][/font_size]
+
+[url=res://assets/docs/dcpu16/summary.bbc     ]1. Summary[/url]
+[url=res://assets/docs/dcpu16/instructions.bbc]2. Instructions[/url]
+	[url=res://assets/docs/dcpu16/instructions.bbc#values]2.1 Values[/url]
+
+[rainbow freq=1.0 sat=0.8 val=0.8 speed=1.0]Made by marmar[/rainbow]

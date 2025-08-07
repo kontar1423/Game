@@ -1,0 +1,13 @@
+- type: item
+  id: apple
+  prototypeTexture: res://assets/images/items/apple.png
+  itemLogicId: HelloItemLogic
+  maxStack: 10
+  storageSpace: 15
+
+- type: item
+  id: dcpu_docs
+  prototypeTexture: res://assets/images/items/dcpu_docs.png
+  itemLogicId: DocsItemLogic
+  maxStack: 1
+  storageSpace: 20

@@ -1,0 +1,14 @@
+image: mcr.microsoft.com/dotnet/sdk:8.0
+
+stages:
+    - "build & test"
+
+build:
+    stage: "build & test"
+    script:
+        - dotnet build
+
+test:
+    stage: "build & test"
+    script:
+        - dotnet test

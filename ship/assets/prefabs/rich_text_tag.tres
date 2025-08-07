@@ -1,0 +1,7 @@
+[gd_resource type="RichTextEffect" script_class="RichTextTag" load_steps=2 format=3 uid="uid://vc6fcmiwgfxj"]
+
+[ext_resource type="Script" uid="uid://bqpyurdxajdi1" path="res://scripts/TagRichTextEffect.gd" id="1_gkgal"]
+
+[resource]
+script = ExtResource("1_gkgal")
+metadata/_custom_type_script = "uid://bqpyurdxajdi1"
